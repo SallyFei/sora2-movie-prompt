@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sora2 電影主題影片生成提示詞</title>
+    <style>
+        /* --- 全局樣式 --- */
+        :root {
+            --primary-bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --heading-color: #1a2c4e;
+            --part-bg: #f9f9fc;
+            --border-color: #e0e0e0;
+            --button-bg: #007bff;
+            --button-hover-bg: #0056b3;
+            --button-copied-bg: #28a745;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+            margin: 0;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* --- 容器與標題 --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--heading-color);
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        /* --- 電影卡片樣式 --- */
+        .movie-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 30px;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        /* --- 卡片內容 --- */
+        .movie-card h2 {
+            font-size: 2rem;
+            color: var(--heading-color);
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--primary-bg);
+            padding-bottom: 15px;
+        }
+
+        /* --- 提示詞小區塊 (Part) --- */
+        .prompt-part {
+            background-color: var(--part-bg);
+            border-left: 4px solid var(--button-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .prompt-part h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1.25rem;
+        }
+
+        .prompt-text {
+            color: #444;
+            white-space: pre-wrap; /* 保留換行和空格 */
+            font-size: 0.95rem;
+        }
+
+        /* --- 複製按鈕 --- */
+        .copy-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--button-hover-bg);
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background-color: var(--button-copied-bg);
+        }
+        
+        /* --- 回到頂部按鈕 --- */
+        #scrollTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: var(--heading-color);
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #3a507e;
+            transform: translateY(-3px);
+        }
+
+        /* --- 響應式設計 for Mobile --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .movie-card h2 { font-size: 1.75rem; }
+        }
+
+        @media (max-width: 576px) {
+            .container { padding: 20px 15px; }
+            .movie-card { padding: 20px; }
+            .copy-btn {
+                position: static; /* 在小螢幕上，按鈕改為流式佈局 */
+                display: block;
+                width: 100%;
+                margin-top: 15px;
+                padding: 10px;
+            }
+            .prompt-part { padding-bottom: 15px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sora2 電影主題影片生成提示詞</h1>
+
+        <!-- 卡片 1: 鐵達尼號 -->
+        <div class="movie-card">
+            <h2>🎬 1.《鐵達尼號：最後的約定》</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜海上邂逅（浪漫開場）</h3>
+                <div class="prompt-text">① 黃昏甲板
+女主：白色雪紡長裙隨風輕揚，金色髮髻上散落幾縷鬢髮。皮膚在夕陽下泛著柔光。
+男主：穿深藍長外套、白襯衫微微敞開，頸間風中晃動的吊墜映著餘暉。
+光線：暖橘主光＋海面反射的金色反光。
+鏡頭：從低角度慢慢推進，捕捉她轉身微笑的瞬間。
+音效：遠方海鷗與輕柔鋼琴。
+
+② 風中對話
+女主站於船首欄杆，風掠過髮絲，她伸手感受氣流。
+男主走近，微笑問：「妳相信命運嗎？」
+鏡頭：中景環繞拍攝，逆光照亮髮梢與裙角飛揚的軌跡。
+
+③ 夜幕降臨
+燈串點亮甲板，兩人剪影被金橘光暈包裹。
+鏡頭：拉遠空拍，鏡頭緩緩上升，夕陽滑入海面。
+音樂：柔弦漸入，氣氛溫柔靜謐。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜夜色告白（情感升溫）</h3>
+                <div class="prompt-text">① 月光邊緣
+月色灑在海面，女主靠在欄杆，眼神閃爍著水光。
+鏡頭：特寫眼部反光，海浪聲輕拍船身。
+
+② 溫柔觸碰
+男主伸手輕握她的手，指尖間反射冷光。
+鏡頭：微距拍攝手指相扣細節，景深柔化背景。
+台詞（女主）：低語，「若時間能停在此刻……」
+
+③ 絲巾飛舞
+微風吹起她的絲巾，緩緩升向夜空。
+鏡頭：慢動作仰拍，絲巾在銀月下劃出柔曲。
+音效：心跳聲與浪濤交織。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜沉沒與永恆（高潮篇）</h3>
+                <div class="prompt-text">① 暴風海面
+狂風捲浪，甲板傾斜，人群慌亂。
+男主身上水花四濺，表情堅定。
+鏡頭：手持晃動，模擬緊迫實感。
+
+② 最後的擁抱
+男主將救生圈套在她身上，目光交錯。
+台詞（男主）：「走！妳一定要活下去！」
+光線：閃電瞬亮，照出兩人輪廓。
+
+③ 水下的告別
+女主漂浮於冰冷海面，眼中倒映星光。
+鏡頭：水下仰拍，男主身影漸遠。
+台詞（呢喃）：「I’ll never let you go...」
+音樂：鋼琴獨奏淡出。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+
+        <!-- 卡片 2: 神鬼奇航 -->
+        <div class="movie-card">
+            <h2>⚔️ 2.《神鬼奇航：詛咒之海》</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜海霧的召喚（開場篇）</h3>
+                <div class="prompt-text">① 黑夜與船影
+厚重海霧中，一艘破舊海盜船從暗影中現形。
+船長：頭戴三角帽、編著髒辮的長髮夾著金飾，眼神狡黠。
+光線：藍灰霧光＋火把閃動的橘光形成對比。
+鏡頭：從水面低角度推進，波光反射船體。
+台詞：「寶藏在黎明前現形。」
+
+② 揚帆啟航
+船員奔走、繩索收緊，帆布拍響。
+鏡頭：航拍→側推→切換到甲板動態特寫。
+
+③ 閃電破空
+遠方閃電照亮海上孤島，岩壁浮現詛咒符號。
+音效：低頻雷鳴與海浪混合。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜詛咒的蘇醒（戰鬥篇）</h3>
+                <div class="prompt-text">① 寶箱的光
+洞窟深處，綠色能量從古老寶箱中爆發。
+鏡頭：光線衝出，照亮骷髏臉龐。
+
+② 驚險對決
+海盜船長拔劍疾揮，火花與海水同時飛濺。
+鏡頭：手持高速切換，劍光映臉。
+台詞：「命運的風，不會停！」
+
+③ 咒印閃爍
+他胸前的詛咒徽記閃出紅光，海水沸騰。
+鏡頭：特寫臉部汗水與光影交錯。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜黎明的自由（終章）</h3>
+                <div class="prompt-text">① 破曉海面
+太陽光穿透海霧，金色波浪閃爍。
+鏡頭：慢速空拍船體破浪。
+
+② 英雄回眸
+船長站在舵前，嘴角微笑，風掀起衣襬。
+光線：逆光金暈＋髮絲邊緣光。
+台詞：「自由，才是唯一的寶藏。」
+
+③ 遠航鏡頭
+鏡頭拉遠，船影化作光點，飛鳥成群。
+音樂：史詩管弦與浪聲融合淡出。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+
+        <!-- 卡片 3: 漫威英雄 -->
+        <div class="movie-card">
+            <h2>🦸‍♂️ 3.《漫威英雄：時間裂縫》（Marvel: Rift of Time）</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜裂縫誕生（0–10秒）</h3>
+                <div class="prompt-text">風格：科幻動作大片、未來城市、藍金對比光、IMAX鏡頭感
+角色：亞歷克斯（時間操控者）、凱特（科學家）、時空博士（反派）
+
+鏡頭1：
+場景：夜色中的未來紐約，天空出現一道金色時空裂縫。
+亞歷克斯身穿黑紅戰甲、胸口能量核心發光，站在摩天樓頂。
+低角度仰拍，他的披風隨風揚起，城市燈光在反光面甲上閃爍。
+音效：低頻轟鳴、裂縫震動聲。
+口白（亞歷克斯）：「每一次選擇，都改變一條時間的命運。」
+
+鏡頭2：
+凱特在實驗室內操作全息投影，銀白短髮、藍色戰術服。
+螢幕上數據急速閃爍，她焦急喊道：「時間正在崩壞——你必須阻止他！」
+鏡頭：近景轉特寫，紅藍光閃動在她的臉上。
+
+鏡頭3：
+時空裂縫中浮現黑影，一隻金屬手伸出，紫光閃爍的時空博士緩緩踏出。
+背景音：能量共鳴、風壓破裂。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜對決之夜（10–20秒）</h3>
+                <div class="prompt-text">鏡頭1：
+暴雨中廢橋場景，閃電劃過天際。
+亞歷克斯與時空博士對峙，反光水面映出他們的身影。
+博士操控懸浮金屬碎片形成能量盾。
+
+鏡頭2：
+亞歷克斯衝向敵人，拳擊穿能量盾、能量爆閃。
+慢動作捕捉衝擊瞬間，碎光如玻璃散裂。
+
+鏡頭3：
+凱特透過耳機通訊：「時間在倒退！快離開那裡！」
+背景開始逆流：雨滴回升、城市燈光倒退閃爍。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜時空抉擇（20–30秒）</h3>
+                <div class="prompt-text">鏡頭1：
+時空裂縫內，亞歷克斯懸浮在半空，身體碎裂成光粒。
+他舉手觸摸凱特的全息影像，聲音微顫：「如果我消失，記得重啟時間…」
+
+鏡頭2：
+凱特淚眼操作控制台，一按鍵，白光吞沒一切。
+
+鏡頭3：
+天亮後的紐約街頭，一隻紙鶴飄落在凱特肩上——象徵他仍存在。
+鏡頭遠拉，全城重啟運轉，背景音淡出成柔光。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+        
+        <!-- 卡片 4: 聖誕夜的奇蹟 -->
+        <div class="movie-card">
+            <h2>🎄 4.《聖誕夜的奇蹟》（Miracle on Christmas Eve）</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜初雪邂逅（0–10秒）</h3>
+                <div class="prompt-text">風格：浪漫劇情片、雪夜金光、溫暖柔焦鏡頭
+角色：艾瑪（書店老闆娘）、路克（旅人音樂家）
+
+鏡頭1：
+小鎮街頭飄雪，金色燈串閃爍。
+艾瑪（駝色大衣、紅圍巾）整理書店門口的聖誕花圈。
+鏡頭中景慢推，雪光映照她的微笑。
+
+鏡頭2：
+門鈴響起，路克（深藍外套、背吉他）踏雪進門，暖霧在空氣中化開。
+他抬頭微笑：「有熱可可嗎？」
+
+鏡頭3：
+艾瑪遞上熱飲，兩人視線交錯。
+口白（艾瑪）：「在聖誕夜，所有偶然都藏著溫度。」</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜心動時刻（10–20秒）</h3>
+                <div class="prompt-text">鏡頭1：
+書店內，燭光搖曳。兩人肩並肩閱讀詩集。
+路克輕聲：「妳相信奇蹟嗎？」
+艾瑪微笑：「在雪中，我總是相信。」
+
+鏡頭2：
+特寫：兩人笑著碰杯熱可可，窗外雪花飄落。
+鏡頭緩轉對焦於窗外的雪燈與街景。
+
+鏡頭3：
+書店外景：路克將外套披在她肩上，目光溫柔。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜奇蹟到來（20–30秒）</h3>
+                <div class="prompt-text">鏡頭1：
+午夜鐘聲響起，路克遞上木盒，裡面是一枚雪花吊墜。
+光線暖金，吊墜反射微光照亮她的臉。
+
+鏡頭2：
+她輕聲問：「明年聖誕，你還會來嗎？」
+路克微笑點頭，雪光映在他眼中。
+
+鏡頭3：
+遠景：雪夜街燈下兩人相擁，鏡頭慢慢拉遠。
+音樂淡出為輕柔鋼琴版〈Silent Night〉。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+
+        <!-- 卡片 5: 中古騎士 -->
+        <div class="movie-card">
+            <h2>⚔️ 5.《中古騎士：月下誓言》（Knight of the Silver Moon）</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜戰前誓言（0–10秒）</h3>
+                <div class="prompt-text">風格：史詩奇幻、銀灰月光、霧氣氛圍、歐風古堡
+角色：艾德蒙（銀盔騎士）、莉雅（王國公主）、莫爾（黑暗魔王）
+
+鏡頭1：
+月夜下的高塔陽台，艾德蒙（銀盔甲、長髮披肩）單膝跪於莉雅前。
+她手持白玫瑰，低語：「為光而戰。」
+
+鏡頭2：
+特寫：艾德蒙將白玫瑰插入胸甲，微光閃爍在盔面。
+遠方山谷，戰火正燃起。
+
+鏡頭3：
+騎士轉身離去，斗篷隨風揚起，鏡頭慢推遠。
+音樂：古典管弦伴隨鐘聲。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜決戰黑夜（10–20秒）</h3>
+                <div class="prompt-text">鏡頭1：
+森林戰場，霧氣瀰漫，火光照亮騎士劍刃。
+艾德蒙揮劍斬敵，鎧甲反射閃光。
+
+鏡頭2：
+魔王莫爾現身，黑霧環繞、雙眼赤紅。
+鏡頭繞拍兩人交戰，劍光與魔焰交錯。
+
+鏡頭3：
+巨劍相撞，爆出白光，氣浪震碎林葉。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜月下重逢（20–30秒）</h3>
+                <div class="prompt-text">鏡頭1：
+清晨霧散，艾德蒙滿身傷回到城門，莉雅奔向他。
+她淚眼撫摸他臉龐，低聲：「你回來了。」
+
+鏡頭2：
+他微笑：「月光仍在，我的誓言也在。」
+
+鏡頭3：
+鏡頭緩升，兩人擁抱於晨光中，白花隨風飄揚。
+音樂收尾：古典弦樂與遠鐘聲融合。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+
+        <!-- 卡片 6: 銀河旅人 -->
+        <div class="movie-card">
+            <h2>🚀 6.《銀河旅人：星際孤行》（Galactic Voyager）</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜孤行啟航（0–10秒）</h3>
+                <div class="prompt-text">風格：孤寂太空史詩、藍紫星雲、銀白飛船光感、IMAX視覺
+角色：宇航員「凱」（短髮、灰白太空服）、AI語音「EVA」
+
+鏡頭1：
+廣角：一艘銀色太空船緩緩駛離地球軌道，背景是靜默的星海與藍色光暈。
+鏡頭緩推入駕駛艙，凱凝視窗外。
+口白（凱）：「離開地球的那一刻，我才真正理解孤獨的形狀。」
+
+鏡頭2：
+特寫：EVA的全息界面亮起，柔和女聲響起：「導航啟動，目的地：人馬座α星。」
+光線：銀白冷光映照凱的側臉，反射出眼中星光。
+
+鏡頭3：
+鏡頭外推至飛船背面，尾焰劃破宇宙長夜。
+音樂：低沉電子弦樂鋪陳。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜迷失星雲（10–20秒）</h3>
+                <div class="prompt-text">鏡頭1：
+飛船進入紫紅星雲，外部閃電穿梭。
+凱操控桿劇烈震動，EVA警示聲：「重力波干擾，航線偏移！」
+
+鏡頭2：
+機艙內閃爍紅燈，凱的臉被警示燈染紅，汗珠滑落。
+特寫：他緊握吊墜，吊墜中藏著地球家人的照片。
+
+鏡頭3：
+鏡頭搖晃模糊，飛船墜入未知的銀河裂隙。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜星海回聲（20–30秒）</h3>
+                <div class="prompt-text">鏡頭1：
+飛船漂浮於星雲之心，四周靜謐如夢。
+凱漂浮於艙內，透過玻璃看到遠處一顆發光的行星。
+
+鏡頭2：
+EVA聲音低語：「訊號接收中——地球在呼喚。」
+他眼眶微濕，低聲回應：「我聽見了。」
+
+鏡頭3：
+外景遠景：飛船朝光前進，星雲緩緩展開如花瓣般綻放。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+
+        <!-- 卡片 7: 黑色追兇 -->
+        <div class="movie-card">
+            <h2>🕶️ 7.《黑色追兇》（Noir Hunter）</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜霓虹之夜（0–10秒）</h3>
+                <div class="prompt-text">風格：黑色電影、雨夜城市、對比強烈的冷藍與霓虹橘光、復古偵探氛圍
+角色：偵探「雷蒙」、女子「蘇菲亞」、神秘黑幫頭目「Mr. K」
+
+鏡頭1：
+雨夜的街頭，雷蒙（黑色長風衣、寬邊帽、手中叼菸）在昏黃街燈下緩步。
+鏡頭由背影推至側臉，霓虹反射在濕地。
+
+鏡頭2：
+他走入酒吧，昏暗紅光裡蘇菲亞（紅唇、黑紗帽、復古連身裙）正彈奏爵士鋼琴。
+音樂與煙霧交織。
+
+鏡頭3：
+特寫：兩人對視，她低聲說：「有些真相，不該被找回。」</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜陰謀交錯（10–20秒）</h3>
+                <div class="prompt-text">鏡頭1：
+雷蒙在舊倉庫中翻找檔案，燈光閃爍。
+手上照片顯示——蘇菲亞與Mr. K並肩而立。
+
+鏡頭2：
+外景：雨中追逐戰，汽車滑過積水街角，鏡頭高速搖拍。
+
+鏡頭3：
+他舉槍指向黑影：「這一切，妳早就知道？」
+蘇菲亞含淚低頭不語。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜最後一槍（20–30秒）</h3>
+                <div class="prompt-text">鏡頭1：
+天台決戰，雨水順著雷蒙的帽檐滴落。
+Mr. K緩緩鼓掌：「真相值幾顆子彈？」
+
+鏡頭2：
+鏡頭慢動作捕捉槍火閃光、煙霧瀰漫。
+雷蒙中彈跪地，嘴角微笑。
+
+鏡頭3：
+蘇菲亞走到他身邊，放下一朵白玫瑰。
+口白：「正義與愛情，終究無法共存。」</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+
+        <!-- 卡片 8: 東方龍影 -->
+        <div class="movie-card">
+            <h2>🐉 8.《東方龍影》（Dragon of the East）</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜龍印之謎（0–10秒）</h3>
+                <div class="prompt-text">風格：東方武俠與奇幻融合、青霧竹林、赤金火焰、絲綢般慢動作
+角色：青年劍客「林蒼」、龍族少女「雪璃」、邪派首領「血侯」
+
+鏡頭1：
+青竹林間霧氣繚繞，林蒼（白衣、黑髮高束）練劍，劍氣激起落葉旋舞。
+背景：古老符文閃爍。
+
+鏡頭2：
+雪璃（銀髮、藍瞳、肩後有龍麟紋）現身霧中。
+她輕聲：「你體內有龍印，注定改變天下。」
+
+鏡頭3：
+鏡頭俯拍兩人背影並行於竹林，月光投影成龍形。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜血色對決（10–20秒）</h3>
+                <div class="prompt-text">鏡頭1：
+血侯出現，紅衣飄舞，掌心燃起黑焰。
+林蒼拔劍迎擊，氣浪震碎竹影。
+
+鏡頭2：
+雪璃展開龍翼，化為光影支援。
+鏡頭旋轉包圍戰鬥場面，空氣中飛舞火花與花瓣。
+
+鏡頭3：
+林蒼怒吼：「以龍之名，斬黑炎！」
+劍光與龍吼合一，爆出耀眼白光。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜重歸蒼穹（20–30秒）</h3>
+                <div class="prompt-text">鏡頭1：
+戰後滿地殘花，林蒼半跪，雪璃伸手輕撫他額頭。
+她微笑：「龍的歸處，是心之所向。」
+
+鏡頭2：
+天空裂開金色雲海，一條巨龍盤旋而上。
+
+鏡頭3：
+鏡頭遠拉，兩人佇立山巔，霞光萬丈。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+
+        <!-- 卡片 9: 魔法學院 -->
+        <div class="movie-card">
+            <h2>🧙‍♂️ 9.《魔法學院：光之誓約》（Arcane Academy）</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜入學試煉（0–10秒）</h3>
+                <div class="prompt-text">風格：奇幻校園、暮色魔法陣、金色粒子光與漂浮書籍
+角色：新生「艾琳」、導師「凱洛」、黑魔女「莫拉」
+
+鏡頭1：
+魔法學院拱門前，艾琳（栗色長髮、藍色學生袍）抬頭望著漂浮的城堡。
+光線柔和、風中飄起書頁。
+
+鏡頭2：
+她走入魔法陣，金色符文亮起。凱洛注視她微笑：「記住，魔法回應心意。」
+
+鏡頭3：
+鏡頭俯視：光環包圍她，頭髮與斗篷被氣流掀起。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜禁咒之影（10–20秒）</h3>
+                <div class="prompt-text">鏡頭1：
+夜色下，圖書塔爆出黑霧，莫拉現身。
+她的眼眸泛紫光：「知識，本不該被人類擁有。」
+
+鏡頭2：
+艾琳舉杖施法，魔力與黑霧碰撞成能量球。
+鏡頭：360度環繞戰鬥、粒子特效閃耀。
+
+鏡頭3：
+凱洛以身擋下攻擊，魔杖碎裂，白光迸出。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜光之誓約（20–30秒）</h3>
+                <div class="prompt-text">鏡頭1：
+艾琳淚眼舉杖，喊出：「以光之名，封印黑影！」
+魔法陣擴散至整座學院，萬書齊飛。
+
+鏡頭2：
+黑霧消散，陽光灑落，凱洛的靈光微笑化為星塵。
+
+鏡頭3：
+結尾遠景：艾琳站在塔頂，風拂過斗篷，信念重生。</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+
+        <!-- 卡片 10: 巴黎舞者 -->
+        <div class="movie-card">
+            <h2>💃 10.《巴黎街角的舞者》（Dancer of Paris）</h2>
+            <div class="prompt-part">
+                <h3>🎬 Part 1｜街角初遇（0–10秒）</h3>
+                <div class="prompt-text">風格：浪漫現代劇、暖黃夕陽、街頭藝術氛圍、柔焦攝影
+角色：舞者「克萊兒」、攝影師「朱利安」
+
+鏡頭1：
+巴黎蒙馬特街角，夕陽灑落石板路。
+克萊兒（短髮、白襯衫與紅裙）旋轉跳舞，裙擺揚起。
+
+鏡頭2：
+朱利安（背著老相機）按下快門，微風拂動相紙。
+
+鏡頭3：
+她停下腳步，回眸微笑：「你拍到了自由嗎？」</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 2｜心跳旋律（10–20秒）</h3>
+                <div class="prompt-text">鏡頭1：
+鏡頭慢推近：兩人並肩在橋上拍攝練舞片段。
+燈光：金橙夕光映照河面。
+
+鏡頭2：
+特寫：朱利安調整鏡頭焦距，她的臉映入鏡中。
+背景音樂：法式手風琴旋律。
+
+鏡頭3：
+她輕聲說：「巴黎讓人相信，夢想可以起舞。」</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+            <div class="prompt-part">
+                <h3>🎬 Part 3｜光影永恆（20–30秒）</h3>
+                <div class="prompt-text">鏡頭1：
+夜幕降臨，街燈亮起。克萊兒在空無一人的街頭獨舞。
+鏡頭緩慢環繞，裙擺與光線交織。
+
+鏡頭2：
+朱利安在遠處舉起相機，快門閃光一瞬——凝結成永恆畫面。
+
+鏡頭3：
+結尾：黑白底片上顯現她微笑的影像。
+口白：「有些舞步，不為觀眾，只為記憶。」</div>
+                <button class="copy-btn">複製提示詞</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- 回到頂部按鈕 -->
+    <button id="scrollTopBtn" title="回到頂部">Top</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- 複製按鈕功能 ---
+            const copyButtons = document.querySelectorAll('.copy-btn');
+
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const promptTextElement = this.previousElementSibling;
+                    const textToCopy = promptTextElement.innerText;
+
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        const originalText = this.innerText;
+                        this.innerText = '已複製提示詞 ✔';
+                        this.classList.add('copied');
+
+                        setTimeout(() => {
+                            this.innerText = originalText;
+                            this.classList.remove('copied');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('複製失敗: ', err);
+                        alert('複製失敗，請手動複製。');
+                    });
+                });
+            });
+
+            // --- 回到頂部按鈕功能 ---
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+            window.onscroll = function() {
+                if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                    scrollTopBtn.style.display = 'block';
+                } else {
+                    scrollTopBtn.style.display = 'none';
+                }
+            };
+
+            scrollTopBtn.addEventListener('click', function() {
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
+        });
+    </script>
+
+</body>
+</html>
